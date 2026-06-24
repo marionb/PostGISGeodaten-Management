@@ -1,0 +1,243 @@
+              name              |   fclass   
+--------------------------------+------------
+ Gourmet Party Service          | restaurant
+ Arnisee                        | restaurant
+ Lehnhof                        | restaurant
+ Apertura                       | restaurant
+ Wilhelm Tell                   | restaurant
+ Froburg                        | restaurant
+ Berghaus Ramslauenen           | restaurant
+ Restaurant Landhus             | restaurant
+ Café Müller                    | restaurant
+ Sternen                        | restaurant
+ Hirschen                       | restaurant
+ Zum blauen Engel               | restaurant
+ Ali Baba                       | restaurant
+ Zebra                          | restaurant
+ Zen Zen Asia                   | restaurant
+ Hallenbadrestaurant Geiselweid | restaurant
+ Löwen                          | restaurant
+ Landgasthof Frohe Aussicht     | restaurant
+ RömerTurm                      | restaurant
+ Metzg                          | restaurant
+ Chämistube                     | restaurant
+ Cristal                        | restaurant
+ Uhu                            | restaurant
+ Landgasthof Adler              | restaurant
+ Hochwacht                      | restaurant
+ Restaurant Kimchi              | restaurant
+ Firenze                        | restaurant
+ Pizzeria Breisacherhof         | restaurant
+ Eintracht                      | restaurant
+ Gatto Nero                     | restaurant
+ Il Grappolo                    | restaurant
+ Zum Goldenen Fass              | restaurant
+ Yan-Ruyi                       | restaurant
+ Waaghaus                       | restaurant
+ Kirchenfeld                    | restaurant
+ Ambassador                     | restaurant
+ Hirschen                       | restaurant
+ UBS Restaurant Flur            | restaurant
+ Freihof Pizzeria Etna          | restaurant
+ Pizza Züri                     | restaurant
+ Turbinenhalle                  | restaurant
+ Gabbiano                       | restaurant
+ Zeughauskeller                 | restaurant
+ Zum Alten Löwen                | restaurant
+ Cafe Medina                    | restaurant
+ Haus Hiltl                     | restaurant
+ Delfin                         | restaurant
+ Brombi                         | restaurant
+ Frohsinn                       | restaurant
+ Blümlisalp                     | restaurant
+ Restaurant Beringer Randenturm | restaurant
+ Gasthof zur Krone              | restaurant
+ Dogan’s Langenthal             | restaurant
+ Spiisbeiz Aberen               | restaurant
+ Sunnegga                       | restaurant
+ Rössli                         | restaurant
+ Säntisblick                    | restaurant
+ Bahnhofbuffet                  | restaurant
+ Tibits                         | restaurant
+ Casinotheater Restaurant Fredi | restaurant
+ Restaurant Tödi                | restaurant
+ Rheinfels                      | restaurant
+ Western Saloon Weinberg        | restaurant
+ Schiff                         | restaurant
+ Wasserfels                     | restaurant
+ Hotel Restaurant Adler         | restaurant
+ Weinstube Rother Ochsen        | restaurant
+ Gutenberg                      | restaurant
+ grepery                        | restaurant
+ Wirtschaft Oschwand            | restaurant
+ Sonne                          | restaurant
+ Da Luca                        | restaurant
+ Löwen                          | restaurant
+ Hotel Restaurant Schönau       | restaurant
+ Löwen                          | restaurant
+ Da Pepino                      | restaurant
+ zum Trauben                    | restaurant
+ Rössli                         | restaurant
+ Wirtschaft zum Eigenhof        | restaurant
+ Gasthof Eisenbahn              | restaurant
+ Grüner Baum                    | restaurant
+ Pulcinella                     | restaurant
+ Pizzamania                     | restaurant
+ Ristorante Culmann             | restaurant
+ La Fontana                     | restaurant
+ Parktheather                   | restaurant
+ Schiff                         | restaurant
+ Bistro Kleinhüningen           | restaurant
+ Stern Kebab                    | restaurant
+ Inselhof                       | restaurant
+ Da Pulcinella                  | restaurant
+ Da Leone                       | restaurant
+ Alp Lavoz                      | restaurant
+ Altes Tramdepot                | restaurant
+ Mühlirad                       | restaurant
+ Fischerstübli                  | restaurant
+ Zähringer                      | restaurant
+ Du Nord                        | restaurant
+ Mövenpick                      | restaurant
+ Alpenröösli Wallike            | restaurant
+(100 rows)
+
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1994335.26..1994739.07 rows=32 width=31) (actual time=600.428..617.238 rows=50 loops=1)
+   ->  Gather Merge  (cost=1994335.26..1994739.07 rows=32 width=31) (actual time=452.372..469.165 rows=50 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Result  (cost=1993335.24..1993539.52 rows=16 width=31) (actual time=382.903..383.080 rows=33 loops=3)
+               ->  Sort  (cost=1993335.24..1993335.28 rows=16 width=55) (actual time=382.871..382.880 rows=33 loops=3)
+                     Sort Key: (((geom)::geography <-> '0101000020E6100000EEEBC03923CA1D40D34D621058794740'::geography))
+                     Sort Method: top-N heapsort  Memory: 35kB
+                     Worker 0:  Sort Method: top-N heapsort  Memory: 35kB
+                     Worker 1:  Sort Method: quicksort  Memory: 26kB
+                     ->  Parallel Seq Scan on osm_pois  (cost=0.00..1993334.92 rows=16 width=55) (actual time=185.067..382.568 rows=821 loops=3)
+                           Filter: st_dwithin((geom)::geography, '0101000020E6100000EEEBC03923CA1D40D34D621058794740'::geography, '1000'::double precision, true)
+                           Rows Removed by Filter: 126339
+ Planning Time: 9.138 ms
+ JIT:
+   Functions: 19
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.730 ms (Deform 0.838 ms), Inlining 209.430 ms, Optimization 252.743 ms, Emission 187.076 ms, Total 650.979 ms
+ Execution Time: 736.397 ms
+(19 rows)
+
+                          name                           |     type      
+---------------------------------------------------------+---------------
+                                                         | roof
+                                                         | train_station
+ Pestalozzianum                                          | school
+ ETH Hauptgebäude (HG)                                   | university
+ Kongresshaus Zürich                                     | 
+                                                         | university
+ Landesmuseum                                            | museum
+ Jelmoli                                                 | retail
+                                                         | hospital
+                                                         | university
+ Neue Börse Zürich                                       | commercial
+ Kunsthaus                                               | 
+ ETH MM                                                  | university
+ Park Hyatt Zürich                                       | 
+                                                         | construction
+                                                         | construction
+                                                         | public
+                                                         | hospital
+                                                         | apartments
+ Swiss Re Next                                           | commercial
+                                                         | commercial
+ Stockerhof                                              | 
+ UBS Paradeplatz                                         | commercial
+                                                         | construction
+ Kunsthaus Erweiterung                                   | 
+                                                         | commercial
+                                                         | commercial
+                                                         | commercial
+                                                         | 
+ Bahnhof Enge                                            | train_station
+                                                         | university
+                                                         | 
+                                                         | university
+ Hochhaus zur Palme                                      | commercial
+                                                         | apartments
+                                                         | commercial
+                                                         | university
+                                                         | university
+                                                         | university
+                                                         | 
+                                                         | commercial
+                                                         | university
+ Kaspar Escher-Haus                                      | public
+                                                         | apartments
+ ETH GLC                                                 | university
+ Sihlpost                                                | commercial
+                                                         | school
+                                                         | commercial
+ Bernhard Theater                                        | 
+                                                         | apartments
+ Literaturgymnasium & Realgymnasium Rämibühl             | 
+ St. Annahof                                             | retail
+ Zentralbibliothek Zürich                                | university
+ Kaufleuten                                              | commercial
+                                                         | commercial
+ Amtshaus I                                              | public
+                                                         | university
+ Rämibühl Naturwissenschaftliches Gebäude                | school
+                                                         | hospital
+                                                         | commercial
+                                                         | commercial
+ Mathematisch-Naturwissenschaftliches Gymnasium Rämibühl | 
+ Hallenbad City                                          | 
+ Globus Provisorium                                      | commercial
+ Fraumünsterpost                                         | commercial
+ Stadthaus                                               | public
+ Opernhaus                                               | 
+                                                         | 
+ Leuenhof                                                | commercial
+ Bärenhof                                                | commercial
+ Sihlhof                                                 | school
+                                                         | apartments
+                                                         | school
+                                                         | commercial
+ Metropol                                                | commercial
+                                                         | commercial
+                                                         | hospital
+                                                         | hospital
+                                                         | roof
+                                                         | commercial
+                                                         | retail
+                                                         | office
+ Werd25                                                  | construction
+                                                         | apartments
+                                                         | hospital
+                                                         | office
+                                                         | school
+ Migros City                                             | retail
+ Walche                                                  | public
+ Bellevue                                                | apartments
+ Amtshaus V                                              | public
+                                                         | apartments
+                                                         | retail
+ Zeughaus 2                                              | 
+                                                         | commercial
+                                                         | hospital
+                                                         | commercial
+ Peterhof                                                | commercial
+ ICZ Gemeindezentrum                                     | 
+                                                         | commercial
+(100 rows)
+
+ road_name | road_type | water_name | water_type 
+-----------+-----------+------------+------------
+(0 rows)
+
+ landmark | nearest_school | dist_m 
+----------+----------------+--------
+(0 rows)
+
+ name | fclass | dist_m 
+------+--------+--------
+(0 rows)
+
